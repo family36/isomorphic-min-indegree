@@ -1,0 +1,21 @@
+{
+  "title": "Every Boolean network is isomorphic to one with a local function of at most three inputs",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Yamamoto, Keita"
+    }
+  ],
+  "description": "<p>Let &delta;<sup>&minus;</sup>(n,2) be the maximum, over all maps f on {0,1}<sup>n</sup>, of the least minimum in-degree of the interaction graph of a Boolean network isomorphic to f. Bridoux, Perrot, Picard Marchetto and Richard proved 2 &le; &delta;<sup>&minus;</sup>(n,2) &le; 5 and asked whether it is constant. We prove &delta;<sup>&minus;</sup>(n,2) = 3 for every n &ge; 4, with &delta;<sup>&minus;</sup>(3,2) = 2 and &delta;<sup>&minus;</sup>(2,2) = 1. This release contains the manuscript (not peer reviewed), the Python programs, independent verifier programs, the class data for n = 4, and a Lean 4 / Mathlib formalization of &delta;<sup>&minus;</sup>(n,2) = 3 for n &ge; 4. Code and Lean files: MIT License; data and documents: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Boolean networks",
+    "automata networks",
+    "interaction graphs",
+    "isomorphism",
+    "minimum in-degree",
+    "Chevalley-Warning",
+    "Lean"
+  ],
+  "version": "1.0.2"
+}
