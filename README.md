@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24854070.svg)](https://doi.org/10.5281/zenodo.24854070)
 
-**Author** Keita Yamamoto · **DOI** _to be added after archiving_
+**Author** Keita Yamamoto · **DOI** [10.5281/zenodo.24854070](https://doi.org/10.5281/zenodo.24854070)
 
 Read the [paper](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
 
