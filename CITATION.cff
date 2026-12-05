@@ -1,0 +1,21 @@
+cff-version: "1.2.0"
+message: "If you use this research or software, please cite it as below."
+title: "Every Boolean network is isomorphic to one with a local function of at most three inputs"
+authors:
+  - family-names: Yamamoto
+    given-names: Keita
+license: [MIT, CC-BY-4.0]
+keywords:
+  - Boolean networks
+  - automata networks
+  - interaction graphs
+  - isomorphism
+  - minimum in-degree
+  - Chevalley-Warning
+abstract: >-
+  Let delta^-(n,2) be the maximum, over all maps f on {0,1}^n, of the least
+  minimum in-degree of the interaction graph of a network isomorphic to f.
+  Bridoux, Perrot, Picard Marchetto and Richard proved 2 <= delta^-(n,2) <= 5
+  and asked whether it is constant. We prove delta^-(n,2) = 3 for every n >= 4,
+  with delta^-(3,2) = 2 and delta^-(2,2) = 1. This release contains the paper,
+  the Python programs, independent verifier programs and the n = 4 class data.

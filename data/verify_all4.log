@@ -1,0 +1,16 @@
+classes: (3799624, 16) burnside (own): 3799624 6.4s
+classes with no (A) d=3 cut: 0 7.7s
+v0=0: classes with even count of (A) cuts avoiding v0: 0  min count: 495 32.3s
+v0=15: classes with even count of (A) cuts avoiding v0: 0  min count: 495 56.9s
+n=5 count avoiding v0=31: 300540195 odd 59.3s
+n=5 count avoiding v0=31: 300540195 odd 61.7s
+n=5 count avoiding v0=31: 86130851 odd 64.0s
+n=5 count avoiding v0=31: 88146175 odd 66.3s
+n=5 count avoiding v0=31: 86147363 odd 68.7s
+n=5 count avoiding v0=31: 27838265 odd 71.0s
+n=5 count avoiding v0=31: 26919789 odd 73.3s
+n=5 count avoiding v0=31: 74613 odd 75.6s
+n=5 count avoiding v0=31: 11201229 odd 78.0s
+n=5 count avoiding v0=31: 11989705 odd 80.3s
+n=5 count avoiding v0=31: 4835743 odd 82.6s
+n=5 count avoiding v0=31: 5422079 odd 85.0s

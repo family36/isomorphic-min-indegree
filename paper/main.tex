@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\dmin}{\delta^-}
+\newcommand{\dmins}{\delta^-_{\mathrm s}}
+\newcommand{\TODO}[1]{\textbf{[TODO: #1]}}
+
+\title{Every Boolean network is isomorphic to one with a local function of at most three inputs}
+\author{Keita Yamamoto}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a map $f:\{0,1\}^n\to\{0,1\}^n$ (a Boolean network) let $\dmin(f)$ be the least $d$ such that some network
+$h=\pi\circ f\circ\pi^{-1}$, with $\pi$ a permutation of $\{0,1\}^n$, has a coordinate function $h_i$ depending on at
+most $d$ of its inputs (counting $x_i$ itself), and let $\dmin(n,2)=\max_f\dmin(f)$. Bridoux, Perrot, Picard Marchetto
+and Richard proved $2\le\dmin(n,2)\le5$ for all $n\ge3$ and asked whether $\dmin(n,2)$ is a constant, and if so which of
+the four possible values it takes. We prove that $\dmin(n,2)=3$ for every $n\ge4$. The upper bound is a short parity
+argument with polynomials over $\F_2$: every map on $\{0,1\}^n$ admits a balanced bipartition of the states such that
+the numbers of arcs of the functional graph leaving and entering each part are divisible by $2^{n-3}$. The lower bound
+comes from an explicit map, a fixed point with two incoming paths together with $2^{n-1}-1$ isolated fixed points.
+The same parity argument gives $\dmin(3,2)\le2$, so $\dmin(3,2)=2$; together with $\dmin(2,2)=1$, found by computer,
+this answers the question: the
+sequence is not constant on $n\ge3$, but it is constant, equal to $3$, from $n=4$ on. In terms of the strict in-degree
+(loops not counted) the value is $2$ for every $n\ge4$. The proofs and computations in this paper were produced and
+checked by AI agents; see Section~\ref{sec:ai}.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An \emph{automata network} with $n$ components over the alphabet $\{0,1\}$ (a \emph{Boolean network}) is a map
+$f:\{0,1\}^n\to\{0,1\}^n$, $f=(f_1,\dots,f_n)$. Its \emph{interaction graph} $G(f)$ is the digraph on $[n]=\{1,\dots,n\}$
+with an arc from $j$ to $i$ whenever $f_i$ depends on input $j$, that is, $f_i(x)\ne f_i(y)$ for some $x,y$ that differ
+only in coordinate $j$; loops ($i=j$) are allowed. Two networks $f,h$ are \emph{isomorphic}, $f\sim h$, if
+$h=\pi\circ f\circ\pi^{-1}$ for a permutation $\pi$ of $\{0,1\}^n$, that is, if their functional graphs on the $2^n$
+states are isomorphic. The interaction graph is not invariant under isomorphism, and Bridoux, Perrot, Picard Marchetto
+and Richard \cite{bppr2023,bppr2023arxiv} started a systematic study of the set
+$\mathbb G(f)=\{G(h): h\sim f\}$. One of their two main results concerns the minimum in-degree. Following
+\cite{bppr2023arxiv}, let $\dmin(f)$ be the least $d$ such that some digraph in $\mathbb G(f)$ has minimum in-degree at
+most $d$ (loops count), and let $\dmin(n,q)$ be the maximum of $\dmin(f)$ over all maps $f$ from
+$\{0,\dots,q-1\}^n$ to itself; we only consider $q=2$ and write $F(n,2)$ for the set of all maps
+$\{0,1\}^n\to\{0,1\}^n$. Theorem~2 of \cite{bppr2023arxiv} states that $2\le\dmin(n,2)\le5$ for all $n\ge3$, and its proof also
+gives $\dmin(5,2)\le4$. The upper bound uses Reiher's theorem $s(m,2)=4m-3$ on Kemnitz' conjecture \cite{reiher}; the
+lower bound uses a map with a long limit cycle. In the concluding remarks of \cite{bppr2023arxiv} the authors write:
+\begin{quote}
+``Also, we proved that $2\le\delta^-(n,2)\le5$, for every $n\ge3$, and we may ask if $\delta^-(n,2)$ is a constant, and if
+so which one of the four possible values it takes.''
+\end{quote}
+We found no later work changing these bounds; the sequel \cite{bppr2}, the thesis \cite{thesis} and the papers citing
+\cite{bppr2023} that we could access do not do so (see Section~\ref{sec:ai} for the scope of this search).
+
+\paragraph{Results.} We answer the question.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge4$, $\dmin(n,2)=3$. Moreover $\dmin(2,2)=1$ and $\dmin(3,2)=2$.
+\end{theorem}
+
+So $\dmin(n,2)$ is not constant on $n\ge3$, but it is constant, equal to $3$, for $n\ge4$. The upper bound
+$\dmin(n,2)\le3$ (Theorem~\ref{thm:upper}) holds for all $n\ge3$ and improves the bound $5$; the lower bound
+$\dmin(n,2)\ge3$ for $n\ge4$ (Theorem~\ref{thm:lower}) improves the bound $2$. The values for $n=2,3$ are treated in
+Section~\ref{sec:small}; for $n=3$ the parity argument again gives the upper bound. In \cite{bppr2023arxiv} the authors also use the \emph{strict} in-degree, which does not count
+loops, and the corresponding quantity $\dmins(f)$, with $\dmin(f)-1\le\dmins(f)\le\dmin(f)$.
+
+\begin{corollary}\label{cor:strict}
+Every $f\in F(n,2)$ with $n\ge3$ satisfies $\dmins(f)\le2$, and for every $n\ge4$ there is $f\in F(n,2)$ with
+$\dmins(f)=2$.
+\end{corollary}
+
+\paragraph{Method.} Fix a coordinate $i$ and let $C$ be the set of states that are sent by $\pi$ into the half-cube
+$\{y:y_i=1\}$. Whether $h_i$ can depend on few inputs is decided by two numbers, the numbers $\alpha$ and $\beta$ of arcs
+of the functional graph of $f$ that leave and enter $C$ (Proposition~\ref{prop:cut}). For the
+coordinates that depend on their own input, this is the characterization of \cite{bppr2023arxiv} by balanced nice
+partitions (Remark~\ref{rem:nice}). The upper bound then needs a balanced set $C$ with
+$\alpha\equiv\beta\equiv0\pmod{2^{n-3}}$. We obtain it by a Chevalley--Warning type parity argument
+\cite{afk,alon-tools}: the binary digits of an integer sum of $0/1$ values are elementary symmetric polynomials over
+$\F_2$ \cite{sv}, so the required divisibilities are the non-vanishing of a polynomial of low degree. The proof in
+\cite{bppr2023arxiv} first restricts to a weakly independent set, which costs a factor $3$, and then applies Reiher's
+theorem; treating the quadratic count of arcs inside $C$ directly as a polynomial avoids this loss. The lower bound is a
+telescoping argument along the incoming paths of a fixed point.
+
+\section{Preliminaries and the cut criterion}\label{sec:prelim}
+
+Throughout, $V=\{0,1\}^n$, $N=2^n$ and $f:V\to V$. We identify $f$ with its functional graph, which has an arc $v\to
+f(v)$ for every $v\in V$. For $C\subseteq V$ put
+\[
+\alpha(C)=|\{v\in C: f(v)\notin C\}|,\qquad \beta(C)=|\{v\notin C: f(v)\in C\}|,
+\]
+the numbers of arcs leaving and entering $C$; loops never count. With $T=f^{-1}(C)$ we have $\alpha=|C\setminus T|$ and
+$\beta=|T\setminus C|$. We call $C$ \emph{balanced} if $|C|=N/2$. All in-degrees count loops.
+
+\begin{proposition}[cut criterion]\label{prop:cut}
+Let $0\le d\le n$. Then $\dmin(f)\le d$ if and only if some balanced $C\subseteq V$ satisfies
+\begin{itemize}
+\item[(A)] $d\ge1$ and $\alpha(C)\equiv\beta(C)\equiv0\pmod{2^{n-d}}$, or
+\item[(B)] $d\le n-1$, $\alpha(C)+\beta(C)=N/2$ and $\beta(C)\equiv0\pmod{2^{n-d-1}}$.
+\end{itemize}
+More precisely, if $C$ satisfies (A), then for every $i\in[n]$ and every $J\subseteq[n]$ with $i\in J$ and $|J|=d$
+there is $h\sim f$ such that $h_i$ depends only on inputs in $J$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) Let $h=\pi\circ f\circ\pi^{-1}$ and let $i$ be a vertex of $G(h)$ whose set $J_0$ of in-neighbours
+has $|J_0|\le d$. Put $C=\pi^{-1}(\{y:y_i=1\})$, which is balanced, and $T=f^{-1}(C)$. For $z\in V$,
+$h_i(\pi(z))=\pi(f(z))_i$, which is $1$ exactly when $z\in T$; hence $T=\pi^{-1}(\{x:h_i(x)=1\})$.
+
+If $i\in J_0$, then $d\ge1$; choose $J\supseteq J_0$ with $|J|=d$. If $i\notin J_0$ and $d\le n-1$, choose $J\supseteq
+J_0$ with $|J|=d$ and $i\notin J$, which is possible since $[n]\setminus\{i\}$ has $n-1\ge d$ elements. If $i\notin J_0$
+and $d=n$, condition (A) holds trivially for $C$ (the modulus is $1$), and we are done. In the remaining cases, $h_i$
+depends only on inputs in $J$. For $a\in\{0,1\}^J$ let $B_a=\pi^{-1}(\{x:x_J=a\})$; these $2^d$ blocks partition $V$,
+each has $2^{n-d}$ elements, and $T$ is a union of blocks.
+
+If $i\in J$, then $C$ is also a union of blocks (those with $a_i=1$), hence so are $C\setminus T$ and $T\setminus C$,
+and $\alpha,\beta$ are multiples of $2^{n-d}$: this is (A).
+
+If $i\notin J$, every block contains exactly $2^{n-d-1}$ elements of $C$, since $x_i$ is free inside
+$\{x:x_J=a\}$. If $T$ consists of $b$ blocks, then $|T\cap C|=|T\setminus C|=b\,2^{n-d-1}$. Thus
+$\beta=b\,2^{n-d-1}$ and $\alpha=|C|-|C\cap T|=N/2-\beta$: this is (B).
+
+($\Leftarrow$) Fix $i\in[n]$. Suppose that $C$ satisfies (A) and let $J\ni i$ with $|J|=d$. The four sets $C\cap
+T$, $C\setminus T$, $T\setminus C$, $V\setminus(C\cup T)$ have sizes $N/2-\alpha$, $\alpha$, $\beta$, $N/2-\beta$, all
+multiples of $2^{n-d}$ (note $2^{n-d}\mid N/2$ as $d\ge1$). Split each of them into blocks of size $2^{n-d}$. The $C$
+side then has $2^{d-1}$ blocks; label them bijectively by the $a\in\{0,1\}^J$ with $a_i=1$, and the other $2^{d-1}$
+blocks by those with $a_i=0$. Inside each block, assign the $2^{n-d}$ values of the coordinates outside $J$
+bijectively. This defines a permutation $\pi$ with $\pi(C)=\{y:y_i=1\}$, so $h=\pi\circ f\circ\pi^{-1}$ satisfies
+$h_i(x)=1\iff\pi^{-1}(x)\in T$ as above. Since every block lies inside $T$ or outside $T$, $h_i(x)$ depends only on
+$x_J$, so $i$ has in-degree at most $d$ in $G(h)$.
+
+Suppose that $C$ satisfies (B) and choose $J\subseteq[n]\setminus\{i\}$ with $|J|=d$. From $\alpha+\beta=N/2$ we get
+$|C\cap T|=N/2-\alpha=\beta=|T\setminus C|$ and $|C\setminus T|=|V\setminus(C\cup T)|=N/2-\beta$, all multiples of
+$2^{n-d-1}$. Form blocks of size $2^{n-d}$, each consisting of $2^{n-d-1}$ elements of $C$ and $2^{n-d-1}$ elements of
+$V\setminus C$, all in $T$ or all outside $T$. There are $N/2^{n-d}=2^d$ blocks; label them bijectively by
+$\{0,1\}^J$. Inside each block, give the elements of $C$ the $2^{n-d-1}$ assignments of the coordinates outside $J$ with
+$y_i=1$, and the others those with $y_i=0$. Again $\pi(C)=\{y:y_i=1\}$ and $h_i$ depends only on $x_J$.
+\end{proof}
+
+\begin{remark}\label{rem:nice}
+For $q=2$, a balanced $k$-nice partition in the sense of \cite[Definition~1]{bppr2023arxiv} is a partition $\{A_1,A_2\}$
+of $V$ into two halves such that all four numbers $|A_\ell\cap f^{-1}(A_p)|$ are multiples of $2^k$. With $C=A_2$ these
+numbers are $N/2-\alpha$, $\alpha$, $\beta$, $N/2-\beta$, so this is exactly condition (A) with $d=n-k$, and Lemma~9 of
+\cite{bppr2023arxiv} ($\dmins(f)\le n-k-1$ if and only if $f$ has a balanced $k$-nice partition) corresponds to the
+case $i\in J$ of Proposition~\ref{prop:cut}. Condition (B) covers the coordinates whose interaction graph has no loop;
+it is needed to determine $\dmin$ exactly, and it is used in the lower bound below.
+\end{remark}
+
+\section{The upper bound}\label{sec:upper}
+
+For $y\in\{0,1\}^M$ write $|y|=\sum_\ell y_\ell\in\mathbb Z$, let $e_r(y)$ be the elementary symmetric polynomial of
+degree $r$, and let $\bit_j(W)$ be the binary digit of weight $2^j$ of an integer $W\ge0$. The following fact is a
+consequence of Lucas' theorem; see \cite[Corollary~2.5]{sv}. We include the short proof.
+
+\begin{lemma}\label{lem:bit}
+For every $y\in\{0,1\}^M$ and $j\ge0$, $\bit_j(|y|)\equiv e_{2^j}(y)\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+Let $W=|y|$. In $\F_2[z]$,
+$\prod_{\ell}(1+y_\ell z)=(1+z)^W=\prod_{j':\,\bit_{j'}(W)=1}(1+z)^{2^{j'}}=\prod_{j':\,\bit_{j'}(W)=1}(1+z^{2^{j'}})$.
+The coefficient of $z^{2^j}$ is $e_{2^j}(y)$ on the left. On the right, by uniqueness of binary expansions, the monomial
+$z^{2^j}$ arises only by choosing $z^{2^j}$ from the factor $j'=j$, so its coefficient is $\bit_j(W)$.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+If $P\in\F_2[x_1,\dots,x_M]$ has degree less than $M$, then $\sum_{x\in\F_2^M}P(x)=0$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat a monomial. It misses some variable $x_\ell$, and the assignments pair up by flipping $x_\ell$, with
+equal values in each pair.
+\end{proof}
+
+\begin{theorem}\label{thm:cut3}
+Let $n\ge3$ and $m=2^{n-3}$. Every $f:V\to V$ has a balanced set $C$ with $\alpha(C)\equiv\beta(C)\equiv0\pmod m$.
+\end{theorem}
+
+\begin{proof}
+Introduce a variable $x_v$ for each $v\in V$ and, for $x\in\{0,1\}^V$, put $C_x=\{v:x_v=1\}$. Consider the integers
+\[
+k(x)=\sum_{v\in V}x_v=|C_x|,\qquad t(x)=\sum_{v\in V}x_{f(v)}=|f^{-1}(C_x)|,\qquad s(x)=\sum_{v\in V}x_vx_{f(v)}=|C_x\cap f^{-1}(C_x)|.
+\]
+Then $\alpha(C_x)=k-s$ and $\beta(C_x)=t-s$. For polynomials $y_1,\dots,y_M$ over $\F_2$ in the variables $x_v$ and
+$a\ge0$ put
+\[
+D_a(y_1,\dots,y_M)=\prod_{j=0}^{a-1}\bigl(1+e_{2^j}(y_1,\dots,y_M)\bigr).
+\]
+If every $y_\ell$ takes values in $\{0,1\}$ on $\{0,1\}^V$, then by Lemma~\ref{lem:bit}, $D_a(y)(x)=1$ exactly when the
+integer $\sum_\ell y_\ell(x)$ is divisible by $2^a$. (Repeated entries in the list $y$ are allowed, since the lemma is
+applied pointwise.) If every $y_\ell$ has degree at most $r$, then $D_a(y)$ has degree at most $r(2^a-1)$. Let
+\[
+P=D_{n-1}\bigl((x_v)_{v\in V}\bigr)\cdot D_{n-3}\bigl((x_{f(v)})_{v\in V}\bigr)\cdot D_{n-3}\bigl((x_vx_{f(v)})_{v\in V}\bigr).
+\]
+Then $P(x)=1$ if and only if $4m\mid k(x)$, $m\mid t(x)$ and $m\mid s(x)$, and
+\[
+\deg P\le(4m-1)+(m-1)+2(m-1)=7m-4.
+\]
+Fix $v_0\in V$ and substitute $x_{v_0}=0$. The result is a polynomial of degree at most $7m-4$ in $N-1=8m-1$ variables,
+so by Lemma~\ref{lem:sum} the number of $x$ with $x_{v_0}=0$ and $P(x)=1$ is even. The zero vector is one of them, so
+there is another, $x\ne0$. Then $k(x)$ is a positive multiple of $4m$ and at most $8m-1$, so $|C_x|=4m=N/2$, and
+$\alpha=k-s$ and $\beta=t-s$ are multiples of $m$.
+\end{proof}
+
+\begin{theorem}\label{thm:upper}
+For every $n\ge3$ and every $f\in F(n,2)$, $\dmin(f)\le3$ and $\dmins(f)\le2$. In particular $\dmin(n,2)\le3$.
+\end{theorem}
+
+\begin{proof}
+Take $C$ from Theorem~\ref{thm:cut3}. It satisfies (A) of Proposition~\ref{prop:cut} with $d=3$, since
+$2^{n-3}=m$. By the last part of Proposition~\ref{prop:cut}, for any $i$ and any $J\ni i$ with $|J|=3$ there is $h\sim
+f$ with $h_i$ depending only on inputs in $J$; then $i$ has in-degree at most $3$ and strict in-degree at most $2$.
+(Equivalently, by Remark~\ref{rem:nice}, $f$ has a balanced $(n-3)$-nice partition and Lemma~9 of
+\cite{bppr2023arxiv} gives $\dmins(f)\le2$.)
+\end{proof}
+
+\begin{remark}
+The same argument with $d=2$ would need $4m\mid k$, $2m\mid t$ and $2m\mid s$, giving degree
+$(4m-1)+(2m-1)+2(2m-1)=10m-4$, which is not less than $8m-1$ when $m\ge2$. This is consistent with
+Theorem~\ref{thm:lower}. In \cite[Lemma~12]{bppr2023arxiv} a balanced $k$-nice partition is obtained whenever
+$3s(2^k,2)\le2^{n-1}$; with $s(m,2)=4m-3$ this allows $k=n-5$, hence $\dmin(f)\le5$.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{theorem}\label{thm:lower}
+Let $n\ge4$, $N=2^n$ and $H=N/2$. Let $f:V\to V$ consist of a fixed point $c$, $r$ vertex-disjoint directed paths
+(\emph{legs}) ending in $c$ with $\ell_1+\dots+\ell_r=H$ vertices other than $c$, and $H-1$ further fixed points, where
+$2\le r<N/4$ and at least one $\ell_j$ is odd. Then $\dmin(f)\ge3$. For example, legs of lengths $H-1$ and $1$ are
+allowed for every $n\ge4$; for $n=4$ this is
+\[
+f=(0,0,1,2,3,4,5,6,0,9,10,11,12,13,14,15),
+\]
+listing $f(0),\dots,f(15)$ for states read as integers.
+\end{theorem}
+
+\begin{proof}
+Suppose $\dmin(f)\le2$. By Proposition~\ref{prop:cut} with $d=2$ there is a balanced $C$ with
+\begin{itemize}
+\item[(A)] $\alpha\equiv\beta\equiv0\pmod{N/4}$, or
+\item[(B)] $\alpha+\beta=H$ and $\beta\equiv0\pmod{N/8}$.
+\end{itemize}
+Let $K$ be the component of $c$, with $H+1$ vertices and exactly $H$ arcs that are not loops; all other arcs are loops.
+Since only $H-1$ vertices lie outside $K$, $C$ meets $K$; since $|K|>|C|$, $K\not\subseteq C$. As $K$ is connected,
+some arc of $K$ crosses between $C$ and its complement, so $1\le\alpha+\beta\le H$.
+
+Let $\chi$ be the indicator function of $C$. An arc $u\to w$ contributes to $\alpha$ when $\chi(u)-\chi(w)=1$ and to
+$\beta$ when $\chi(u)-\chi(w)=-1$. Summing along leg $j$, with tip $t_j$, gives a telescoping sum, so
+\[
+\alpha-\beta=\sum_{j=1}^r\bigl(\chi(t_j)-\chi(c)\bigr).
+\]
+All terms have the same sign, so $|\alpha-\beta|\le r<N/4$. If $\alpha+\beta=H$, every non-loop arc crosses, so
+$\chi$ alternates along each leg and $\chi(t_j)\ne\chi(c)$ exactly when $\ell_j$ is odd. Then
+$|\alpha-\beta|=o$, where $o\ge1$ is the number of odd legs.
+
+In case (A), $\alpha\equiv\beta\pmod{N/4}$ and $|\alpha-\beta|<N/4$ give $\alpha=\beta$. As $\alpha$ is a multiple of
+$N/4$ and $1\le2\alpha\le H$, we get $\alpha=\beta=N/4$, so $\alpha+\beta=H$ and $|\alpha-\beta|=o\ge1$, a
+contradiction.
+
+In case (B), $|\alpha-\beta|=o$, and $o$ is even because $\sum_j\ell_j=H$ is even. Hence $\beta=(H\pm o)/2=N/4\pm o/2$.
+Since $N/8$ divides $\beta$ and $N/4$, it divides $o/2$, so $N/4$ divides $o$. But $1\le o\le r<N/4$, a
+contradiction. Hence $\dmin(f)\ge3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $n\ge4$ and of Corollary~\ref{cor:strict}]
+Theorems~\ref{thm:upper} and~\ref{thm:lower} give $\dmin(n,2)=3$ for $n\ge4$. For the map $f$ of
+Theorem~\ref{thm:lower}, $\dmins(f)\ge\dmin(f)-1\ge2$, and $\dmins(f)\le2$ by Theorem~\ref{thm:upper}.
+\end{proof}
+
+\begin{remark}
+The hypothesis that some leg has odd length cannot be dropped: by computation, the map at $n=4$ with two legs of length
+$4$ has $\dmin(f)=1$. At $n=3$ the condition $2\le r<2$ is void, in accordance with $\dmin(3,2)=2$.
+\end{remark}
+
+\section{Small dimensions}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+$\dmin(2,2)=1$, $\dmin(3,2)=2$ and $\dmin(4,2)=3$.
+\end{proposition}
+
+\begin{proof}
+The value for $n=4$ follows from Theorems~\ref{thm:upper} and~\ref{thm:lower}. The lower bound $\dmin(3,2)\ge2$ is
+Lemma~16 of \cite{bppr2023arxiv}. For the upper bound at $n=3$ we run the proof of Theorem~\ref{thm:cut3} with
+$P=D_2\bigl((x_v)_v\bigr)\cdot D_1\bigl((x_{f(v)})_v\bigr)\cdot D_1\bigl((x_vx_{f(v)})_v\bigr)$, which is $1$ exactly when
+$4\mid k$, $2\mid t$ and $2\mid s$. Its degree is at most $3+1+2=6$, less than the $7$ variables left after fixing
+$x_{v_0}=0$, so there is a balanced $C$ with $\alpha$ and $\beta$ even; this is (A) of Proposition~\ref{prop:cut} with
+$d=2$, and $\dmin(f)\le2$. For $n=2$ the map $(0,0,1,2)$ has three images, so no coordinate can be constant after
+relabelling and $\dmin(2,2)\ge1$. The upper bound $\dmin(2,2)\le1$ was checked by computer: for all $4^4=256$ maps
+and all $4!$ relabellings we computed $G(h)$ from the definition.
+\end{proof}
+
+\paragraph{Distributions.} At $n=2$, $88$ maps have value $0$ and $168$ have value $1$. At $n=3$, a search over
+relabellings $\pi\in S_8$ for all $8^8=16\,777\,216$ maps, computing $G(h)$ from the definition, found no map of value
+$3$ and $260\,512$ maps of value $2$, for example $(4,3,2,1,0,0,0,0)$. The remaining maps were split by
+Proposition~\ref{prop:cut} into $3\,189\,376$ of value $0$ and $13\,327\,328$ of value $1$. The first number agrees with
+the closed form $\sum_{k\le4}\binom8k\,k!\,S(8,k)$ for maps with at most four images, where $S(8,k)$ is a Stirling number
+of the second kind; this is the case $d=0$ of Proposition~\ref{prop:cut}. Up to isomorphism, the $951$ functional graphs
+on $8$ points split as $311$, $612$ and $28$.
+
+\paragraph{Cross-checks.} The values for $n=2,3$ were recomputed independently from a list of unlabelled functional
+graphs on $4$ and $8$ points (whose numbers, $19$ and $951$, agree with OEIS A001372 \cite{oeis}). For $n=4$ we
+enumerated all $3\,799\,624$ unlabelled functional graphs on $16$ points, in agreement with \cite{oeis}, and decided each
+with Proposition~\ref{prop:cut}, which needs only the $\binom{16}{8}=12\,870$ balanced sets. The distribution is
+$1\,017\,852$, $2\,778\,320$, $3\,359$ and $93$ classes with values $0,1,2,3$. For every class an explicit relabelling
+attaining the computed value was built and its interaction graph computed from the definition. All $93$ classes with
+value $3$ consist of one connected component with $9$ or $10$ vertices ($79$ and $14$ classes) together with isolated
+fixed points. For the map of Theorem~\ref{thm:lower} with $n=4$, all $15!/7!=259\,459\,200$ placements of the
+$9$-vertex component with $c$ at state $0$ were tried without using Proposition~\ref{prop:cut}. Translations
+$x\mapsto x\oplus u$ do not change interaction graphs, and the placement of the remaining fixed points does not matter.
+The minimum in-degrees over these placements were $3$ ($19\,865\,664$ times) and $4$ ($239\,593\,536$ times).
+
+\section{Computational details and reproducibility}\label{sec:repro}
+
+The programs are written in Python with NumPy and Numba and ran on a single desktop computer. Code and data:
+\TODO{repository URL and DOI}. The enumeration of unlabelled functional graphs generates rooted trees in canonical
+form, components as necklaces of trees and maps as multisets of components. Its completeness was checked in two ways:
+the counts agree with the generating function and with Burnside's lemma, and a second canonical form confirms that the
+generated graphs are pairwise non-isomorphic.
+
+\section{Use of AI tools}\label{sec:ai}
+
+This work was carried out with AI agents. The main session and most agents used Claude Opus~5.5 (Anthropic); the
+literature checks used Claude Sonnet~5.5. The Claude agents surveyed the literature, selected the problem, designed and
+ran the computations, found the cut criterion (Proposition~\ref{prop:cut}) and the lower bound
+(Theorem~\ref{thm:lower}), and wrote this paper. The upper bound (Theorems~\ref{thm:cut3} and~\ref{thm:upper}) was
+found by OpenAI Codex CLI~0.172.0 with model gpt-6.2-astra (high reasoning effort). It was working on a task to search
+for a map with $\dmin(f)=4$ at $n=5$, and it was given the cut criterion and the earlier results. The Claude agent
+that reviewed the manuscript pointed out that the parity argument also settles $n=3$ (Proposition~\ref{prop:small}),
+and it confirmed this case on all $8^8$ maps.
+
+Verification was done by agents in contexts separate from the generation:
+\begin{itemize}
+\item A Claude verifier agent checked Proposition~\ref{prop:cut} and Theorem~\ref{thm:lower} step by step. With its own
+programs it recomputed the values for $n\le4$ and the $n=4$ upper bound over all classes, and it checked the criterion
+against the definition for $n\le4$ (and $n=5$ up to value $3$).
+\item A second Claude verifier agent checked Theorems~\ref{thm:cut3} and~\ref{thm:upper} step by step. It compared them
+with \cite{bppr2023arxiv} and found the same equivalence as in Remark~\ref{rem:nice}. Its computations confirmed that
+all $3\,799\,624$ classes at $n=4$ have a set $C$ as in Theorem~\ref{thm:cut3}. For every class at $n=4$ and for $12$
+maps at $n=5$, the number of such sets avoiding a fixed vertex was odd, as the proof predicts.
+\item Codex (gpt-6.2-astra, medium reasoning effort) ran two blind reviews in isolated folders that contained only the
+definitions and the task. It was not told the origin of the claims or the other verdicts. The first review was given
+the lower-bound family and the suggestion to work with a balanced set of states and the arcs crossing it, but not
+conditions (A) and (B). It derived equivalent conditions and a proof of Theorem~\ref{thm:lower}, and its exhaustive
+search at $n=4$ reproduced exactly the counts $19\,865\,664$ and $239\,593\,536$ of Section~\ref{sec:small}. The second review checked the proof of the
+upper bound and judged it correct; for $n=3,4,5$ it built explicit relabellings for about $3\,800$ random and
+structured maps and confirmed in-degree at most $3$ from the definition. A third Codex run (gpt-6.2-sol) recomputed
+$\dmin(2,2)$ and $\dmin(3,2)$ by a different method.
+\item The literature search (OpenAlex, Semantic Scholar, arXiv, web search, GitHub) covered the papers citing
+\cite{bppr2023}, the sequel \cite{bppr2}, the thesis \cite{thesis}, and searches for the polynomial method applied to
+balanced cuts. We could not access Google Scholar, DBLP, MathSciNet, zbMATH or the full text of the journal version.
+\end{itemize}
+The author did not verify the proofs or the computations line by line, and checked the content through explanations
+written by the agents. None of the results has yet been formally verified in a proof assistant; a Lean formalization of
+Theorem~\ref{thm:main} for $n\ge4$ is planned. The author takes responsibility for the content.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

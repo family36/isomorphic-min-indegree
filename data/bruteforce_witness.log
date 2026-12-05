@@ -1,0 +1,15 @@
+spider legs (7,1) + 7 fixed points: f = [0, 0, 1, 2, 3, 4, 5, 6, 0, 9, 10, 11, 12, 13, 14, 15]
+   placements checked: 259459200  (expected 15!/7! = 259459200)
+   histogram of min in-degree of G(h) over placements: [0, 0, 0, 19865664, 239593536]   -> delta^-(f) = 3   (4s)
+spider legs (3,3,2) + 7 fixed points: f = [0, 0, 1, 2, 0, 4, 5, 0, 7, 9, 10, 11, 12, 13, 14, 15]
+   placements checked: 259459200  (expected 15!/7! = 259459200)
+   histogram of min in-degree of G(h) over placements: [0, 0, 0, 42140904, 217318296]   -> delta^-(f) = 3   (2s)
+7-cycle with two leaves on one cycle point + 7 fixed points: f = [1, 2, 3, 4, 5, 6, 0, 6, 6, 9, 10, 11, 12, 13, 14, 15]
+   placements checked: 259459200  (expected 15!/7! = 259459200)
+   histogram of min in-degree of G(h) over placements: [0, 0, 0, 14047968, 245411232]   -> delta^-(f) = 3   (2s)
+control: spider legs (4,4) + 7 fixed points (criterion: 1): f = [0, 0, 1, 2, 3, 0, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]
+   placements checked: 259459200  (expected 15!/7! = 259459200)
+   histogram of min in-degree of G(h) over placements: [0, 6912, 13824, 35223792, 224214672]   -> delta^-(f) = 1   (2s)
+spider legs (3,3,3) + 6 fixed points: f = [0, 0, 1, 2, 0, 4, 5, 0, 7, 8, 10, 11, 12, 13, 14, 15]
+   placements checked: 1816214400  (expected 15!/6! = 1816214400)
+   histogram of min in-degree of G(h) over placements: [0, 0, 0, 206875128, 1609339272]   -> delta^-(f) = 3   (13s)
