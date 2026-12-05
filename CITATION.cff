@@ -6,6 +6,7 @@ authors:
     given-names: Keita
 version: "1.0.2"
 date-released: "2026-12-05"
+doi: "10.5281/zenodo.24854070"
 repository-code: "https://github.com/family36/isomorphic-min-indegree"
 license: [MIT, CC-BY-4.0]
 keywords:

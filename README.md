@@ -1,5 +1,7 @@
 # Every Boolean network is isomorphic to one with a local function of at most three inputs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24854070.svg)](https://doi.org/10.5281/zenodo.24854070)
+
 **Author** Keita Yamamoto · **DOI** _to be added after archiving_
 
 Read the [paper](paper/main.pdf) or see the [LaTeX source](paper/main.tex).
