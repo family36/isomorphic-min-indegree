@@ -17,7 +17,6 @@
 \newcommand{\bit}{\operatorname{bit}}
 \newcommand{\dmin}{\delta^-}
 \newcommand{\dmins}{\delta^-_{\mathrm s}}
-\newcommand{\TODO}[1]{\textbf{[TODO: #1]}}
 
 \title{Every Boolean network is isomorphic to one with a local function of at most three inputs}
 \author{Keita Yamamoto}
@@ -39,7 +38,8 @@ The same parity argument gives $\dmin(3,2)\le2$, so $\dmin(3,2)=2$; together wit
 this answers the question: the
 sequence is not constant on $n\ge3$, but it is constant, equal to $3$, from $n=4$ on. In terms of the strict in-degree
 (loops not counted) the value is $2$ for every $n\ge4$. The proofs and computations in this paper were produced and
-checked by AI agents; see Section~\ref{sec:ai}.
+checked by AI agents, and the statement $\dmin(n,2)=3$ for all $n\ge4$ has been verified in Lean~4 with Mathlib; see
+Sections~\ref{sec:lean} and~\ref{sec:ai}.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -323,11 +323,34 @@ The minimum in-degrees over these placements were $3$ ($19\,865\,664$ times) and
 
 \section{Computational details and reproducibility}\label{sec:repro}
 
-The programs are written in Python with NumPy and Numba and ran on a single desktop computer. Code and data:
-\TODO{repository URL and DOI}. The enumeration of unlabelled functional graphs generates rooted trees in canonical
+The programs are written in Python with NumPy and Numba and ran on a single desktop computer. Code, data, the
+independent verifier programs and the Lean files: \url{https://github.com/family36/isomorphic-min-indegree}. The enumeration of unlabelled functional graphs generates rooted trees in canonical
 form, components as necklaces of trees and maps as multisets of components. Its completeness was checked in two ways:
 the counts agree with the generating function and with Burnside's lemma, and a second canonical form confirms that the
 generated graphs are pairwise non-isomorphic.
+
+\section{Formal verification}\label{sec:lean}
+
+The statement ``$\dmin(n,2)=3$ for every $n\ge4$'' has been proved in Lean~4 (version 4.36.0) with Mathlib (tag
+v4.36.0). The formal statement uses the definitions of Section~\ref{sec:intro} literally:
+\begin{itemize}
+\item states are functions $\mathrm{Fin}\,n\to\mathrm{Bool}$;
+\item a network is an arbitrary self-map, and conjugation is by an arbitrary permutation of the state space;
+\item coordinate $i$ depends on input $j$ when flipping $x_j$ alone can change the $i$-th output, so loops are counted.
+\end{itemize}
+It asserts (a) that every $f$ has a conjugate with a vertex of in-degree at most $3$, and (b) that some $f$ has, in every
+conjugate, every vertex of in-degree at least $3$. The proof follows Sections~\ref{sec:prelim}--\ref{sec:lower}. It
+formalizes:
+\begin{itemize}
+\item the direction ($\Rightarrow$) of Proposition~\ref{prop:cut} for $d=2$, and Theorem~\ref{thm:lower};
+\item Theorem~\ref{thm:cut3}, with Lemma~\ref{lem:bit} proved via Lucas' theorem and Mathlib's Chevalley--Warning
+  theorem used in place of Lemma~\ref{lem:sum};
+\item the construction of Proposition~\ref{prop:cut} in the direction ($\Leftarrow$), case (A), $d=3$.
+\end{itemize}
+The axioms used are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The following are not
+formalized: the values $\dmin(2,2)=1$ and $\dmin(3,2)=2$, the direction ($\Leftarrow$) of Proposition~\ref{prop:cut}
+for (B), and the computations of Section~\ref{sec:small}. The Lean files are part of the release
+(Section~\ref{sec:repro}).
 
 \section{Use of AI tools}\label{sec:ai}
 
@@ -362,8 +385,8 @@ $\dmin(2,2)$ and $\dmin(3,2)$ by a different method.
 balanced cuts. We could not access Google Scholar, DBLP, MathSciNet, zbMATH or the full text of the journal version.
 \end{itemize}
 The author did not verify the proofs or the computations line by line, and checked the content through explanations
-written by the agents. None of the results has yet been formally verified in a proof assistant; a Lean formalization of
-Theorem~\ref{thm:main} for $n\ge4$ is planned. The author takes responsibility for the content.
+written by the agents. The Lean formalization of Section~\ref{sec:lean} was written by Claude Code agents (Claude Opus~5.5),
+mostly in a cloud session, and was re-checked on the author's computer. The author takes responsibility for the content.
 
 \bibliographystyle{plain}
 \bibliography{refs}

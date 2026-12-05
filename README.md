@@ -22,20 +22,22 @@ For maps f on {0,1}ⁿ and permutations π of the states, let δ⁻(f) be the le
 
 - **Separate checks.** Claude verifier agents checked the cut criterion, both bounds, and the computations in separate contexts with their own programs. Their programs are in [`verify/`](verify/).
 - **Blind reviews.** Codex `gpt-6.2-astra` ran two cross-model blind reviews in isolated folders. One covered the lower bound, together with an independent exhaustive search at n = 4. The other covered the upper-bound proof, together with explicit relabellings checked from the definition for n = 3, 4, 5.
+- **Lean.** The statement "δ⁻(n,2) = 3 for every n ≥ 4" is proved in Lean 4 with Mathlib. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. See [`lean/`](lean/README.md).
 - **n = 4 by computer.** All 3,799,624 conjugacy classes of maps on 16 points (OEIS A001372) were enumerated and decided. For each class, an explicit relabelling attaining the computed value was built and checked from the definition.
 
 The paper's "Use of AI tools" section records what each effort checked.
 
 ## AI use
 
-AI agents found the results, checked the proofs and computations, and drafted the manuscript. The upper-bound proof was found by Codex (`gpt-6.2-astra`). The human author did not verify the proofs or computations line by line, and takes responsibility for the content. There has been no formal verification in Lean or another proof assistant yet; a Lean formalization is planned.
+AI agents found the results, checked the proofs and computations, and drafted the manuscript. The upper-bound proof was found by Codex (`gpt-6.2-astra`). Claude Code agents wrote the Lean formalization. The human author did not verify the proofs or computations line by line, and takes responsibility for the content.
 
 ## Files and citation
 
 - [Code and reproduction commands](code/README.md)
 - [Independent verifier programs](verify/README.md)
+- [Lean formalization](lean/README.md)
 - [Data](data/README.md)
 - [SHA-256 manifest](SHA256SUMS) for all payload files. Run `sha256sum -c SHA256SUMS` from the release root.
-- [Citation metadata](CITATION.cff) and [license](LICENSE). Code is under the MIT license; data and documents are under CC BY 4.0.
+- [Citation metadata](CITATION.cff) and [license](LICENSE). Code and Lean files are under the MIT license; data and documents are under CC BY 4.0.
 
 Earlier papers in this series: [super-dependent-sbox](https://github.com/family36/super-dependent-sbox) and [dependency-matrices](https://github.com/family36/dependency-matrices).
