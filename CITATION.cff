@@ -1,9 +1,12 @@
-cff-version: "1.2.0"
+cff-version: 1.2.0
 message: "If you use this research or software, please cite it as below."
 title: "Every Boolean network is isomorphic to one with a local function of at most three inputs"
 authors:
   - family-names: Yamamoto
     given-names: Keita
+version: "1.0.1"
+date-released: "2026-12-05"
+repository-code: "https://github.com/family36/isomorphic-min-indegree"
 license: [MIT, CC-BY-4.0]
 keywords:
   - Boolean networks
@@ -18,4 +21,5 @@ abstract: >-
   Bridoux, Perrot, Picard Marchetto and Richard proved 2 <= delta^-(n,2) <= 5
   and asked whether it is constant. We prove delta^-(n,2) = 3 for every n >= 4,
   with delta^-(3,2) = 2 and delta^-(2,2) = 1. This release contains the paper,
-  the Python programs, independent verifier programs and the n = 4 class data.
+  the Python programs, independent verifier programs, the n = 4 class data and
+  a Lean 4 formalization of delta^-(n,2) = 3 for n >= 4.
