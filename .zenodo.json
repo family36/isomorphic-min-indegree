@@ -1,12 +1,13 @@
 {
   "title": "Every Boolean network is isomorphic to one with a local function of at most three inputs",
-  "upload_type": "software",
+  "upload_type": "publication",
+  "publication_type": "preprint",
   "creators": [
     {
       "name": "Yamamoto, Keita"
     }
   ],
-  "description": "<p>Let &delta;<sup>&minus;</sup>(n,2) be the maximum, over all maps f on {0,1}<sup>n</sup>, of the least minimum in-degree of the interaction graph of a Boolean network isomorphic to f. Bridoux, Perrot, Picard Marchetto and Richard proved 2 &le; &delta;<sup>&minus;</sup>(n,2) &le; 5 and asked whether it is constant. We prove &delta;<sup>&minus;</sup>(n,2) = 3 for every n &ge; 4, with &delta;<sup>&minus;</sup>(3,2) = 2 and &delta;<sup>&minus;</sup>(2,2) = 1. This release contains the manuscript (not peer reviewed), the Python programs, independent verifier programs, the class data for n = 4, and a Lean 4 / Mathlib formalization of &delta;<sup>&minus;</sup>(n,2) = 3 for n &ge; 4. Code and Lean files: MIT License; data and documents: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
+  "description": "<p>Answers the question of Bridoux, Perrot, Picard Marchetto and Richard (“Interaction graphs of isomorphic automata networks I: complete digraph and minimum in-degree”, JCSS 2023) whether &delta;<sup>&minus;</sup>(n,2) is constant: it equals 3 for every n &ge; 4. Equivalently, every Boolean automata network is isomorphic to one whose interaction graph has a vertex of in-degree at most 3, and 3 is optimal.</p><p>Let &delta;<sup>&minus;</sup>(n,2) be the maximum, over all maps f on {0,1}<sup>n</sup>, of the least minimum in-degree of the interaction graph of a Boolean network isomorphic to f. Bridoux, Perrot, Picard Marchetto and Richard proved 2 &le; &delta;<sup>&minus;</sup>(n,2) &le; 5 and asked whether it is constant. We prove &delta;<sup>&minus;</sup>(n,2) = 3 for every n &ge; 4, with &delta;<sup>&minus;</sup>(3,2) = 2 and &delta;<sup>&minus;</sup>(2,2) = 1. This release contains the manuscript (not peer reviewed), the Python programs, independent verifier programs, the class data for n = 4, and a Lean 4 / Mathlib formalization of &delta;<sup>&minus;</sup>(n,2) = 3 for n &ge; 4. Code and Lean files: MIT License; data and documents: CC BY 4.0. The work was carried out with AI assistance; see the README.</p>",
   "license": "cc-by-4.0",
   "keywords": [
     "Boolean networks",
@@ -15,7 +16,44 @@
     "isomorphism",
     "minimum in-degree",
     "Chevalley-Warning",
-    "Lean"
+    "Lean",
+    "isomorphic automata networks",
+    "interaction graph",
+    "Bridoux",
+    "delta^-(n,2)",
+    "finite dynamical systems"
   ],
-  "version": "1.0.2"
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.jcss.2023.05.003",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "arXiv:2301.01958",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2409.08041",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:1603.06161",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "arXiv:2111.05445",
+      "relation": "references",
+      "scheme": "arxiv",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "version": "1.0.3"
 }
